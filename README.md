@@ -20,6 +20,23 @@ $ cargo install --path .
 
 Don't forget to make sure that your `$PATH` includes `$HOME/cargo/bin`.
 
+### Container Image
+
+Helicon is also available as a container image. Its home directory is `/data`, so mount your music
+library at `/data/Music` and the files to import anywhere else below `/data`:
+
+```bash
+$ mkdir -p ~/.config/helicon ~/.cache/helicon
+$ docker run --rm -it --user "$(id -u):$(id -g)" \
+    -v ~/.config/helicon:/data/.config/helicon:ro \
+    -v ~/.cache/helicon:/data/.cache/helicon \
+    -v ~/Music:/data/Music \
+    -v "$PWD/import:/data/import" \
+    ghcr.io/holzhaus/helicon:main import import
+```
+
+If your configuration file sets `library_path`, it has to be a path inside the container.
+
 ## Usage
 
 By default, Helicon will import files into `~/Music`. If you want to use a

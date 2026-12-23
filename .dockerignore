@@ -1,0 +1,5 @@
+# Only what the image build needs is sent to the builder.
+*
+!Cargo.toml
+!Cargo.lock
+!src/
