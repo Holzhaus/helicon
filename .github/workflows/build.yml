@@ -47,13 +47,15 @@ jobs:
             - name: Generate Documentation
               run: cargo doc --no-deps --locked --no-default-features --features "${CRATE_FEATURES}"
 
-    build-failure-alert:
+    # The matrix jobs are named after the features, so only this job can be a required status check.
+    result:
+        name: Build and test
         needs: build
+        if: always()
         runs-on: ubuntu-latest
-        if: ${{ cancelled() || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'failure') }}
+        permissions: {}
         steps:
-            - name: Conditionally Fail Required Check
-              shell: bash
-              run: |
-                  echo "::error Some build job has failed!"
-                  exit 1
+            - name: Check that all feature combinations succeeded
+              run: test "${RESULT}" = success
+              env:
+                  RESULT: ${{ needs.build.result }}

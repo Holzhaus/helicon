@@ -9,7 +9,7 @@ edition = "2021"
 license = "MPL-2.0"
 keywords = ["music", "tags", "organize", "musicbrainz", "metadata"]
 categories = ["command-line-utilities", "multimedia::audio", ]
-exclude = [".*", "assets", "/Dockerfile", "/release-plz.toml"]
+exclude = [".*", "assets", "/Dockerfile", "/release-plz.toml", "/renovate.json"]
 
 [dependencies]
 clap = { version = "4", features = ["derive"] }
