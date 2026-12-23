@@ -2,7 +2,7 @@
 
 # The builder runs natively on the build machine and cross-compiles for the target platform. Its
 # Debian release has to match the one of the runtime image, because the binary links to glibc.
-FROM --platform=$BUILDPLATFORM docker.io/library/rust:1.99-slim-trixie@sha256:f6c4a35d21dbb3c89d7a8d056c193e94fc09037f2b58dd858b09c39a47dd02d7 AS builder
+FROM --platform=$BUILDPLATFORM docker.io/library/rust:1.100-slim-trixie@sha256:bdf548b9314415469f081d13981d641e7720fb716ca288af2006993cdf8fd819 AS builder
 
 ARG TARGETARCH
 WORKDIR /src
