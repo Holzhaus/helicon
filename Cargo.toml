@@ -58,7 +58,7 @@ ureq = "3"
 rustix = { version = "1", features = ["process"] }
 
 [dev-dependencies]
-paste = "1"
+paste = "=1.0.15"
 
 [features]
 default = ["flac", "id3", "mp4", "soundtouch"]
