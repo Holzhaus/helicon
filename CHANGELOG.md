@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.2](https://github.com/Holzhaus/helicon/compare/v0.2.1...v0.2.2) - 2027-01-01
+
+### Dependencies
+
+- *(deps)* update rust crate bitflags to v2.13.3 ([#291](https://github.com/Holzhaus/helicon/pull/291))
+- *(deps)* update rust to v1.101
+
 ## [0.2.1](https://github.com/Holzhaus/helicon/compare/v0.2.0...v0.2.1) - 2026-12-27
 
 ### Dependencies
